@@ -2,3 +2,10 @@
 __pycache__/
 *.epub
 *.pdf
+*.sqlite3*
+*.db
+raw/
+catalog.json
+page*.json
+coverage.csv
+.venv/

@@ -5,7 +5,7 @@ The Wisdom and Strategy of CLEC &amp; James
 
 用公开课程查证 James 在什么时间、对谁说过什么，再与布莱兹编写的《CLEC 宝典》交叉核对。非官方项目，内容供研究和教育使用。
 
-[Skill 入口](clec/SKILL.md) · [课程索引](clec/references/courses.md) · [全书导航](clec/references/book.md) · [BTC 观点时间线](clec/references/btc.md) · [配置](clec/references/portfolio.md) · [退休](clec/references/cash.md) · [借贷](clec/references/debt.md)
+[Skill 入口](clec/SKILL.md) · [课程索引](clec/references/courses.md) · [《CLEC 宝典》](https://zeroboss2006.pages.dev/ebook) · [BTC 观点时间线](clec/references/btc.md) · [配置](clec/references/portfolio.md) · [退休](clec/references/cash.md) · [借贷](clec/references/debt.md)
 
 ### 安装
 
@@ -22,13 +22,18 @@ test ! -e ~/.codex/skills/clec && cp -R clec ~/.codex/skills/clec
 - `$clec 一家人年花 20 万、养老金 8 万，有 1000 万资产。433 的现金能用多久？养老金中断会怎样？`
 - `$clec 杠杆仓年初 30 万、年末 42 万，中间净投入 2 万。按书中 30% 锁利示例怎么算？`
 
-### 数据与测试
+### 逐字稿数据库
 
-索引覆盖简体网络版 V1.14.2 的 54 个页面和 10 期精选公开课程。站点可能修订。仓库不含书籍或视频全文。脚本使用 Python 3.9+ 标准库，在线单期检索另需 curl。支持用户自己的 EPUB，关键词和文件内容在本机匹配。自动转录可能有误，引用时请核对原视频。
+本地 SQLite FTS5 索引覆盖 [CLEC 台湾影片库](https://clectw.com/videos)的长篇、短篇、漫谈、专题、实体课、缘起今日和闲聊房。下载范围取决于站点当前可见目录和公开转录。安装 Skill 本身不附带数据库。请按[建库与更新说明](clec/references/courses.md#本地建库与更新)创建私人副本。数据库、逐期清单和缓存默认存放在 `~/.local/share/clec`，与仓库分开。书籍只提供在线链接。
+
+在仓库根目录可运行以下示例。查询默认离线，支持繁简体、日期、系列、期号、上下文和完整单期。自动转录可能有错，引用前核对说话人和原视频。
 
 ```sh
-python3 clec/scripts/search.py BTC --since 2025-01
-python3 clec/scripts/search.py 最多最多買 --episode ep-00211
+python3 clec/scripts/search.py --stats
+python3 clec/scripts/search.py 比特币 --since 2021 --until 2025
+python3 clec/scripts/search.py 最多最多买 --episode ep-00211
+python3 clec/scripts/search.py 退休 --series talk --title
+python3 clec/scripts/search.py --missing
 python3 clec/scripts/stress.py --assets 1000 --spend 20 --income 8 --mix 433 --reserved 20 --drop 40 75
 python3 -m unittest discover -s tests
 ```

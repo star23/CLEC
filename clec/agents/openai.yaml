@@ -1,4 +1,4 @@
 interface:
   display_name: "CLEC 投资研究"
-  short_description: "核对 James 课程与《CLEC 宝典》，分析配置、现金流和杠杆风险"
-  default_prompt: "用 $clec 对照 James 的公开课程和《CLEC 宝典》，标明日期、出处与推演。"
+  short_description: "离线检索 James 历史逐字稿，核对投资配置、现金流与杠杆观点"
+  default_prompt: "用 $clec 检索本地逐字稿并对照《CLEC 宝典》，标明日期、出处与推演。"
